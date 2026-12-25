@@ -88,10 +88,8 @@ export function AboutClient() {
 
   const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start start", "end end"] });
   const yParallaxDesktop = useTransform(scrollYProgress, [0, 1], [0, -50]);
-  const yParallaxFastDesktop = useTransform(scrollYProgress, [0, 1], [0, -100]);
   
   const yParallax = isMobile ? 0 : yParallaxDesktop;
-  const yParallaxFast = isMobile ? 0 : yParallaxFastDesktop;
 
   return (
     <div ref={containerRef} className="min-h-screen py-16 md:py-24 px-4 sm:px-6 relative overflow-hidden">
@@ -103,7 +101,7 @@ export function AboutClient() {
         <motion.div
           animate={{ y: [-10, 10, -10], rotate: [0, 5, -5, 0] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          className="mb-8 p-4 bg-white/30 backdrop-blur-md rounded-3xl border border-white/50 shadow-xl"
+          className="glass-chip mb-8 p-4 rounded-3xl"
         >
           <Code2 className="w-12 h-12 text-black/80" />
         </motion.div>
@@ -124,7 +122,7 @@ export function AboutClient() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.5 }}
-          className="text-lg md:text-2xl font-bold text-black/60 max-w-3xl mx-auto"
+          className="text-lg md:text-2xl font-bold text-black/70 max-w-3xl mx-auto"
         >
           Bridging the gap between exceptional user interfaces and scalable, robust backend architectures.
         </motion.p>
@@ -134,7 +132,7 @@ export function AboutClient() {
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
         
         <motion.div style={{ y: yParallax }} className="md:col-span-2">
-          <div className="h-full bg-white/30 backdrop-blur-xl border border-white/60 shadow-lg rounded-3xl p-8 hover:bg-white/40 transition-colors group relative overflow-hidden">
+          <div className="glass-surface h-full rounded-3xl p-8 transition-colors group relative overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-b from-white/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-3xl" />
             
             <div className="flex items-center gap-4 mb-6 relative z-10">
@@ -146,13 +144,13 @@ export function AboutClient() {
             <p className="text-lg md:text-xl font-medium text-black/80 leading-relaxed mb-6 relative z-10">
               I&apos;m a Full-Stack Developer with 2+ years of hands-on experience building modern web applications and working across the JavaScript/TypeScript ecosystem. I work across the complete development lifecycle — from responsive user interfaces to database design, authentication, security, and ongoing maintenance.
             </p>
-            <p className="text-lg font-medium text-black/70 leading-relaxed relative z-10">
+            <p className="text-lg font-medium text-black/80 leading-relaxed relative z-10">
               I believe that writing code machines can understand is easy; writing code humans can understand is professional.
             </p>
           </div>
         </motion.div>
 
-        <motion.div style={{ y: yParallaxFast }}>
+        <motion.div style={{ y: yParallax }}>
           <div className="h-full bg-black text-white rounded-3xl p-8 overflow-hidden relative group shadow-2xl">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-white/20 via-transparent to-transparent opacity-50 group-hover:opacity-80 transition-opacity duration-500"></div>
             <div className="relative z-10 h-full flex flex-col justify-between">
@@ -171,8 +169,8 @@ export function AboutClient() {
           </div>
         </motion.div>
 
-        <motion.div style={{ y: yParallaxFast }} className="md:col-span-1">
-          <div className="h-full bg-white/40 backdrop-blur-xl border border-white/60 shadow-lg rounded-3xl p-8 relative overflow-hidden group hover:shadow-xl transition-shadow">
+        <motion.div style={{ y: yParallax }} className="md:col-span-1">
+          <div className="glass-surface h-full rounded-3xl p-8 relative overflow-hidden group transition-shadow">
             <div className="absolute inset-0 bg-gradient-to-tr from-purple-500/20 via-transparent to-green-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
             <div className="absolute inset-0 ring-1 ring-inset ring-white/50 rounded-3xl pointer-events-none" />
             
@@ -183,12 +181,12 @@ export function AboutClient() {
                 </div>
                 <h2 className="text-2xl font-black text-black">AI-Assisted</h2>
               </div>
-              <p className="text-black/70 font-medium mb-6">
+              <p className="text-black/80 font-medium mb-6">
                 I leverage engineering assistants for architecture planning, refactoring, and code generation.
               </p>
               <div className="flex flex-wrap gap-2">
                 {["Gemini Pro Agent", "Antigravity", "Cursor AI", "Copilot"].map((tool) => (
-                  <span key={tool} className="px-3 py-1 rounded-lg bg-black/5 border border-black/5 text-black font-bold text-sm shadow-sm backdrop-blur-md">
+                  <span key={tool} className="glass-chip px-3 py-1 rounded-lg text-black font-bold text-sm">
                     {tool}
                   </span>
                 ))}
@@ -198,7 +196,7 @@ export function AboutClient() {
         </motion.div>
 
         <motion.div style={{ y: yParallax }} className="md:col-span-2">
-          <div className="h-full bg-white/30 backdrop-blur-xl border border-white/60 shadow-lg rounded-3xl p-8 group relative overflow-hidden hover:bg-white/40 transition-colors">
+          <div className="glass-surface h-full rounded-3xl p-8 group relative overflow-hidden transition-colors">
             <div className="absolute inset-0 bg-gradient-to-b from-white/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-3xl" />
             
             <div className="flex items-center gap-4 mb-8 relative z-10">
@@ -209,36 +207,36 @@ export function AboutClient() {
             </div>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 relative z-10">
-              <div className="space-y-2 group/item hover:bg-white/50 p-3 rounded-xl transition-colors">
+              <div className="glass-chip space-y-2 group/item p-3 rounded-xl transition-colors">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-black group-hover/item:text-purple-600 transition-colors" />
                   <h3 className="font-bold text-black">Security & Reliability</h3>
                 </div>
-                <p className="text-sm font-medium text-black/70">Built-in protection for data & auth flows. Robust error handling.</p>
+                <p className="text-sm font-medium text-black/80">Built-in protection for data & auth flows. Robust error handling.</p>
               </div>
               
-              <div className="space-y-2 group/item hover:bg-white/50 p-3 rounded-xl transition-colors">
+              <div className="glass-chip space-y-2 group/item p-3 rounded-xl transition-colors">
                 <div className="flex items-center gap-2">
                   <Server className="w-5 h-5 text-black group-hover/item:text-blue-600 transition-colors" />
                   <h3 className="font-bold text-black">Clean Architecture</h3>
                 </div>
-                <p className="text-sm font-medium text-black/70">Separating responsibilities and keeping systems maintainable.</p>
+                <p className="text-sm font-medium text-black/80">Separating responsibilities and keeping systems maintainable.</p>
               </div>
               
-              <div className="space-y-2 group/item hover:bg-white/50 p-3 rounded-xl transition-colors">
+              <div className="glass-chip space-y-2 group/item p-3 rounded-xl transition-colors">
                 <div className="flex items-center gap-2">
                   <Zap className="w-5 h-5 text-black group-hover/item:text-amber-500 transition-colors" />
                   <h3 className="font-bold text-black">Performance First</h3>
                 </div>
-                <p className="text-sm font-medium text-black/70">Optimized critical paths and modern rendering strategies.</p>
+                <p className="text-sm font-medium text-black/80">Optimized critical paths and modern rendering strategies.</p>
               </div>
 
-              <div className="space-y-2 group/item hover:bg-white/50 p-3 rounded-xl transition-colors">
+              <div className="glass-chip space-y-2 group/item p-3 rounded-xl transition-colors">
                 <div className="flex items-center gap-2">
                   <Globe className="w-5 h-5 text-black group-hover/item:text-green-600 transition-colors" />
                   <h3 className="font-bold text-black">Production Focus</h3>
                 </div>
-                <p className="text-sm font-medium text-black/70">CI/CD, environment config, and real-world maintainability.</p>
+                <p className="text-sm font-medium text-black/80">CI/CD, environment config, and real-world maintainability.</p>
               </div>
             </div>
           </div>
@@ -257,7 +255,7 @@ export function AboutClient() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {skills.map((skillGroup, index) => (
             <FadeIn key={skillGroup.category} delay={0.2 + (index * 0.1)}>
-              <div className="bg-white/40 backdrop-blur-xl border border-white/60 shadow-sm hover:shadow-xl transition-all duration-500 rounded-3xl p-6 h-full relative overflow-hidden group">
+              <div className="glass-surface transition-all duration-500 rounded-3xl p-6 h-full relative overflow-hidden group">
                 <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
                 
                 <h3 className="font-black text-lg text-black mb-6 uppercase tracking-wider relative z-10">{skillGroup.category}</h3>

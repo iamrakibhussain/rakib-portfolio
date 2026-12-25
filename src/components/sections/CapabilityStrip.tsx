@@ -72,7 +72,7 @@ function BentoCard({ children, className }: { children: React.ReactNode; classNa
         transition: isFocused ? 'none' : 'transform 0.5s ease',
       }}
       className={cn(
-        "relative h-full overflow-hidden rounded-3xl border border-white/60 bg-white/40 shadow-2xl backdrop-blur-2xl transition-colors",
+        "glass-surface relative h-full overflow-hidden rounded-3xl transition-colors",
         className
       )}
     >
@@ -100,7 +100,7 @@ export function CapabilityStrip() {
   return (
     <section className="w-full overflow-hidden flex flex-col relative z-10">
       {/* Infinite Marquee Section */}
-      <div className="w-full overflow-hidden border-y border-white/60 bg-white/30 backdrop-blur-md py-5 flex marquee-container cursor-default">
+      <div className="glass-surface-soft w-full overflow-hidden border-x-0 border-y py-5 flex marquee-container cursor-default">
         <div className="flex w-max animate-marquee">
           <div className="flex">
             {marqueeItems.map((item, idx) => (
@@ -169,7 +169,7 @@ export function CapabilityStrip() {
                 {/* Tech Badges for the tall card */}
                 <div className="flex flex-wrap gap-2 mt-auto">
                   {["PostgreSQL", "Prisma", "JWT Auth", "RBAC", "MongoDB"].map(tech => (
-                    <span key={tech} className="bg-black/10 text-black px-3 py-1.5 rounded-lg text-sm font-bold border border-black/5">
+                    <span key={tech} className="glass-chip text-black px-3 py-1.5 rounded-lg text-sm font-bold">
                       {tech}
                     </span>
                   ))}

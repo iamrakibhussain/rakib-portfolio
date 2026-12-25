@@ -32,6 +32,28 @@ const DotPattern = () => (
   />
 );
 
+const CONTACT_EMAIL = "alrokib44@gmail.com";
+
+async function copyText(value: string) {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(value);
+    return;
+  }
+
+  const textarea = document.createElement("textarea");
+  textarea.value = value;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.select();
+
+  const copied = document.execCommand("copy");
+  document.body.removeChild(textarea);
+
+  if (!copied) throw new Error("Clipboard access unavailable");
+}
+
 // 3D Tilt & Mouse Spotlight Card
 function TiltSpotlightCard({
   children,
@@ -72,14 +94,14 @@ function TiltSpotlightCard({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ transformStyle: "preserve-3d" }}
-      className={`group relative rounded-3xl bg-white/50 backdrop-blur-xl border border-white/70 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden ${className}`}
+      className={`glass-surface-muted glass-surface group relative rounded-3xl overflow-hidden transition-all duration-300 ${className}`}
     >
       {/* Mouse Spotlight */}
       <div
         className="pointer-events-none absolute -inset-px z-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background:
-            "radial-gradient(450px circle at var(--x, 0px) var(--y, 0px), rgba(255,255,255,0.7), transparent 40%)",
+            "radial-gradient(450px circle at var(--x, 0px) var(--y, 0px), rgba(15,23,42,0.08), transparent 40%)",
         }}
       />
       <div className="relative z-10">{children}</div>
@@ -89,6 +111,7 @@ function TiltSpotlightCard({
 
 export function ContactClient() {
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copyError, setCopyError] = useState(false);
   const [currentTime, setCurrentTime] = useState<string>("");
   const [isWorkingHours, setIsWorkingHours] = useState<boolean>(true);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
@@ -126,11 +149,13 @@ export function ContactClient() {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText("alrokib44@gmail.com");
+      await copyText(CONTACT_EMAIL);
       setCopiedEmail(true);
+      setCopyError(false);
       setTimeout(() => setCopiedEmail(false), 2500);
     } catch {
-      // Fallback
+      setCopiedEmail(false);
+      setCopyError(true);
     }
   };
 
@@ -200,7 +225,7 @@ export function ContactClient() {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center rounded-full border border-white/60 bg-white/40 backdrop-blur-xl px-5 py-2 text-sm font-bold text-black mb-4 shadow-xl hover:bg-white/50 transition-colors"
+          className="glass-chip-muted glass-chip inline-flex items-center rounded-full px-5 py-2 text-sm font-bold text-black mb-4 transition-colors"
         >
           <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 mr-2.5 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
           Available for new opportunities &amp; full-time roles
@@ -259,8 +284,8 @@ export function ContactClient() {
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-              <div className="flex-1 px-4 py-3 rounded-2xl bg-white/80 border border-black/10 text-sm font-mono text-black font-semibold flex items-center justify-between truncate select-all shadow-sm">
-                <span className="truncate">alrokib44@gmail.com</span>
+              <div className="flex-1 px-4 py-3 rounded-2xl bg-white/45 border border-black/10 text-sm font-mono text-black font-semibold flex items-center justify-between truncate select-all shadow-sm">
+                <span className="truncate">{CONTACT_EMAIL}</span>
               </div>
               <button
                 type="button"
@@ -280,6 +305,11 @@ export function ContactClient() {
                 )}
               </button>
             </div>
+            {copyError && (
+              <p className="mt-2 text-xs font-semibold text-rose-600" role="status">
+                Copy failed. Please select the email address manually.
+              </p>
+            )}
 
             <div className="mt-4 pt-4 border-t border-black/10 flex items-center gap-2 text-xs font-semibold text-black/60">
               <Zap className="h-4 w-4 text-amber-600" />
@@ -376,7 +406,7 @@ export function ContactClient() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`group/link p-4 rounded-2xl bg-white/60 border border-black/10 ${social.hoverBorder} hover:bg-white/90 shadow-sm transition-all duration-200 flex flex-col justify-between hover:scale-[1.02]`}
+                    className={`glass-chip-muted glass-chip group/link p-4 rounded-2xl ${social.hoverBorder} hover:bg-white/65 transition-all duration-200 flex flex-col justify-between hover:scale-[1.02]`}
                   >
                     <div className="flex items-center justify-between mb-3">
                       <IconComponent className={`h-5 w-5 ${social.accent}`} />
@@ -407,7 +437,7 @@ export function ContactClient() {
                 return (
                   <div
                     key={idx}
-                    className="rounded-2xl border border-black/10 bg-white/60 overflow-hidden transition-colors"
+                    className="glass-chip-muted glass-chip rounded-2xl overflow-hidden transition-colors"
                   >
                     <button
                       type="button"
@@ -450,7 +480,7 @@ export function ContactClient() {
               {focusAreas.map((area) => (
                 <span
                   key={area}
-                  className="px-3.5 py-1.5 rounded-xl bg-white/70 border border-black/10 text-xs font-bold text-black/80 shadow-xs"
+                  className="glass-chip-muted glass-chip px-3.5 py-1.5 rounded-xl text-xs font-bold text-black/80"
                 >
                   {area}
                 </span>
@@ -466,7 +496,7 @@ export function ContactClient() {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="lg:col-span-7"
         >
-          <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-white/60 backdrop-blur-2xl border border-white/80 shadow-2xl relative overflow-hidden">
+          <div className="glass-surface-muted glass-surface p-6 sm:p-8 md:p-10 rounded-3xl relative overflow-hidden">
             <div className="mb-6 space-y-1.5 relative z-10">
               <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black text-white text-xs font-bold tracking-wide uppercase mb-2 shadow-sm">
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />

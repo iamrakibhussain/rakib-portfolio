@@ -66,7 +66,7 @@ export function ExperiencePreview() {
                     </motion.div>
 
                     {/* Content Card */}
-                    <div className="bg-white/40 backdrop-blur-xl border border-white/60 p-5 md:p-8 rounded-3xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] transition-all duration-300 group-hover:-translate-y-1">
+                    <div className="glass-surface-muted glass-surface p-5 md:p-8 rounded-3xl transition-all duration-300 group-hover:-translate-y-1">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 md:mb-6">
                         <div>
                           <h3 className="text-xl md:text-3xl font-black text-black drop-shadow-sm">{exp.role}</h3>
@@ -90,7 +90,7 @@ export function ExperiencePreview() {
                         {exp.technologies.map((tech) => (
                           <span
                             key={tech}
-                            className="px-3 py-1 bg-white/50 border border-white/60 rounded-full text-xs font-bold text-black shadow-sm group-hover:bg-white/70 transition-colors"
+                            className="glass-chip-muted glass-chip px-3 py-1 rounded-full text-xs font-bold text-black transition-colors"
                           >
                             {tech}
                           </span>

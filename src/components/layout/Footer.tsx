@@ -35,7 +35,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative z-10 w-full bg-white/20 backdrop-blur-2xl border-t border-white/40 pt-20 pb-8 mt-20 overflow-hidden">
+    <footer className="glass-surface-soft relative z-10 w-full border-x-0 border-b-0 pt-20 pb-8 mt-20 overflow-hidden">
       {/* Decorative gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent pointer-events-none" />
       
@@ -129,7 +129,7 @@ export function Footer() {
           </div>
 
           {/* Local Time Widget */}
-          <div className="flex items-center gap-3 px-5 py-2.5 bg-white/50 backdrop-blur-xl rounded-2xl border border-white/60 shadow-sm hover:shadow-md transition-shadow">
+          <div className="glass-chip flex items-center gap-3 px-5 py-2.5 rounded-2xl hover:shadow-md transition-shadow">
             <div className="w-2.5 h-2.5 rounded-full bg-black/60 animate-pulse" />
             <span className="text-sm md:text-base font-bold text-black tracking-wide">
               DHAKA, BD <span className="mx-3 text-black/20">|</span> {time || "Loading..."}

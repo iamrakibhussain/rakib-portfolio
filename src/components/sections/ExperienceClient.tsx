@@ -8,11 +8,11 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 const DotPattern = () => (
-  <div className="absolute inset-0 pointer-events-none z-0" 
-       style={{
-         backgroundImage: 'radial-gradient(circle at center, rgba(0,0,0,0.1) 1px, transparent 1px)',
-         backgroundSize: '24px 24px'
-       }} 
+  <div className="absolute inset-0 pointer-events-none z-0"
+    style={{
+      backgroundImage: 'radial-gradient(circle at center, rgba(0,0,0,0.1) 1px, transparent 1px)',
+      backgroundSize: '24px 24px'
+    }}
   />
 );
 
@@ -39,7 +39,7 @@ const RevealText = ({ text }: { text: string }) => {
 export function ExperienceClient({ experiences }: { experiences: Experience[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  
+
   // Track overall scroll progress for the timeline line
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -61,21 +61,21 @@ export function ExperienceClient({ experiences }: { experiences: Experience[] })
         <motion.div
           animate={{ y: [-5, 5, -5] }}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          className="mb-8 p-4 bg-black/5 rounded-2xl border border-black/10 backdrop-blur-md relative"
+          className="glass-chip-muted glass-chip mb-8 p-4 rounded-2xl relative"
         >
           {/* Floating tech nodes around the icon */}
-          <motion.div 
-            animate={{ rotate: 360 }} 
+          <motion.div
+            animate={{ rotate: 360 }}
             transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            className="absolute inset-0 -m-4 border border-black/5 rounded-full border-dashed pointer-events-none" 
+            className="absolute inset-0 -m-4 border border-black/5 rounded-full border-dashed pointer-events-none"
           />
           <Briefcase className="w-10 h-10 text-black/80" />
         </motion.div>
 
         <h1 className="text-4xl sm:text-6xl md:text-8xl font-black text-black tracking-tight leading-none mb-6 uppercase">
           <RevealText text="Professional" />
-          <br className="hidden md:block"/>
-          <motion.span 
+          <br className="hidden md:block" />
+          <motion.span
             initial={{ opacity: 0, filter: "blur(10px)" }}
             animate={{ opacity: 1, filter: "blur(0px)" }}
             transition={{ delay: 0.5, duration: 1 }}
@@ -84,7 +84,7 @@ export function ExperienceClient({ experiences }: { experiences: Experience[] })
             Journey
           </motion.span>
         </h1>
-        <motion.p 
+        <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.5 }}
@@ -96,11 +96,11 @@ export function ExperienceClient({ experiences }: { experiences: Experience[] })
 
       {/* TIMELINE SECTION */}
       <div className="max-w-5xl mx-auto relative z-10 flex flex-col md:flex-row gap-8">
-        
+
         {/* Timeline Indicator (Desktop) */}
         <div className="hidden md:flex flex-col items-center ml-4 mr-8 relative w-4">
           <div className="absolute top-0 bottom-0 w-1 bg-black/10 rounded-full" />
-          <motion.div 
+          <motion.div
             className="absolute top-0 bottom-0 w-1 bg-black rounded-full origin-top"
             style={{ scaleY }}
           />
@@ -116,12 +116,12 @@ export function ExperienceClient({ experiences }: { experiences: Experience[] })
             return (
               <div key={exp.id} className="relative flex items-center group/timeline">
                 {/* Glowing Node on Timeline */}
-                <motion.div 
+                <motion.div
                   initial={{ scale: 0 }}
                   whileInView={{ scale: 1 }}
                   viewport={{ once: true, margin: "-100px" }}
                   className={cn(
-                    "hidden md:flex absolute -left-[54px] w-6 h-6 rounded-full border-4 border-white bg-black items-center justify-center transition-all duration-300 z-20",
+                    "hidden md:flex absolute -left-[54px] w-6 h-6 rounded-full border-4 border-slate-200 bg-black items-center justify-center transition-all duration-300 z-20",
                     isHovered ? "shadow-[0_0_15px_rgba(0,0,0,0.5)] scale-125" : "shadow-md"
                   )}
                 >
@@ -133,9 +133,9 @@ export function ExperienceClient({ experiences }: { experiences: Experience[] })
 
                 {/* Card Container */}
                 <div className="flex-1 w-full relative">
-                  <ExperienceCard 
-                    experience={exp} 
-                    index={index} 
+                  <ExperienceCard
+                    experience={exp}
+                    index={index}
                     isDimmed={isDimmed}
                     onHover={() => setHoveredIndex(index)}
                     onLeave={() => setHoveredIndex(null)}
@@ -148,13 +148,13 @@ export function ExperienceClient({ experiences }: { experiences: Experience[] })
       </div>
 
       {/* CTA SECTION */}
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="max-w-4xl mx-auto relative z-10 mt-12 bg-black/5 border border-black/10 rounded-3xl p-8 md:p-12 text-center flex flex-col items-center backdrop-blur-xl"
+        className="glass-surface-muted glass-surface max-w-4xl mx-auto relative z-10 mt-12 rounded-3xl p-8 md:p-12 text-center flex flex-col items-center"
       >
-        <h2 className="text-3xl md:text-4xl font-black mb-4">Let's build something amazing together.</h2>
+        <h2 className="text-3xl md:text-4xl text-black mb-4">Let's build something amazing together.</h2>
         <p className="text-black/60 font-medium mb-8 max-w-xl">
           I'm currently open to new opportunities and exciting projects. Let's talk about how I can bring value to your team.
         </p>
@@ -163,10 +163,10 @@ export function ExperienceClient({ experiences }: { experiences: Experience[] })
             Get In Touch
             <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
           </Link>
-          <a 
-            href="/resume.pdf" 
-            target="_blank" 
-            rel="noopener noreferrer" 
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             download="Rakib_Hussain_Resume.pdf"
             className="group px-8 py-4 bg-white text-black border border-black/10 rounded-full font-bold flex items-center justify-center gap-2 hover:bg-black/5 transition-colors"
           >
@@ -179,28 +179,28 @@ export function ExperienceClient({ experiences }: { experiences: Experience[] })
   );
 }
 
-function ExperienceCard({ 
-  experience, 
+function ExperienceCard({
+  experience,
   index,
   isDimmed,
   onHover,
   onLeave
-}: { 
-  experience: Experience; 
+}: {
+  experience: Experience;
   index: number;
   isDimmed: boolean;
   onHover: () => void;
   onLeave: () => void;
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
-  
+
   // Mouse position for Spotlight
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    
+
     // Spotlight variables
     cardRef.current.style.setProperty("--x", `${x}px`);
     cardRef.current.style.setProperty("--y", `${y}px`);
@@ -208,11 +208,11 @@ function ExperienceCard({
     // 3D Tilt calculations
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
-    
+
     // Calculate rotation (-5 to 5 degrees)
     const rotateX = ((y - centerY) / centerY) * -5;
     const rotateY = ((x - centerX) / centerX) * 5;
-    
+
     cardRef.current.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
   };
 
@@ -235,14 +235,14 @@ function ExperienceCard({
       onMouseMove={handleMouseMove}
       style={{ transformStyle: "preserve-3d" }}
       className={cn(
-        "group relative bg-white/60 backdrop-blur-xl border border-black/10 rounded-3xl p-6 md:p-10 transition-all duration-500 overflow-hidden",
-        isDimmed ? "opacity-40 blur-[2px] scale-[0.98]" : "opacity-100",
+        "glass-surface-muted glass-surface group relative rounded-3xl p-6 md:p-10 transition-all duration-500 overflow-hidden",
+        isDimmed ? "opacity-75 scale-[0.995]" : "opacity-100",
         // Soft shadow is default, intense shadow added via hover in the JS transform
         "shadow-lg"
       )}
     >
       {/* Glare Effect on Hover */}
-      <div 
+      <div
         className="pointer-events-none absolute inset-0 z-20 opacity-0 transition-opacity duration-300 group-hover:opacity-100 mix-blend-overlay"
         style={{
           background: "radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255,255,255,0.8) 0%, transparent 50%)",
@@ -250,7 +250,7 @@ function ExperienceCard({
       />
 
       {/* Spotlight Background */}
-      <div 
+      <div
         className="pointer-events-none absolute -inset-px z-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background: "radial-gradient(800px circle at var(--x, 0px) var(--y, 0px), rgba(0,0,0,0.03), transparent 40%)",
@@ -278,8 +278,8 @@ function ExperienceCard({
 
         <ul className="space-y-4 mb-8">
           {experience.description.map((desc, i) => (
-            <motion.li 
-              key={i} 
+            <motion.li
+              key={i}
               className="flex items-start gap-3 text-black/70 font-medium leading-relaxed"
               initial={{ opacity: 0, x: -10 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -294,9 +294,9 @@ function ExperienceCard({
 
         <div className="flex flex-wrap gap-2">
           {experience.technologies.map(tech => (
-            <span 
-              key={tech} 
-              className="px-3 py-1.5 text-xs font-bold bg-white border border-black/10 rounded-lg text-black/80 shadow-sm transition-colors group-hover:border-black/30 group-hover:bg-black/5"
+            <span
+              key={tech}
+              className="glass-chip-muted glass-chip px-3 py-1.5 text-xs font-bold rounded-lg text-black/80 transition-colors group-hover:border-black/30 group-hover:bg-black/5"
             >
               {tech}
             </span>

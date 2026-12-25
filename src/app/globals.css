@@ -98,6 +98,53 @@
   }
 }
 
+@layer components {
+  .glass-surface {
+    background-color: rgb(255 255 255 / 0.58);
+    border: 1px solid rgb(15 23 42 / 0.12);
+    box-shadow: 0 12px 32px rgb(15 23 42 / 0.08);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+  }
+
+  .glass-surface:hover {
+    background-color: rgb(255 255 255 / 0.68);
+    box-shadow: 0 20px 40px rgb(15 23 42 / 0.12);
+  }
+
+  .glass-surface-soft {
+    background-color: rgb(255 255 255 / 0.46);
+    border: 1px solid rgb(15 23 42 / 0.1);
+    box-shadow: 0 8px 24px rgb(15 23 42 / 0.06);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
+  .glass-chip {
+    background-color: rgb(255 255 255 / 0.68);
+    border: 1px solid rgb(15 23 42 / 0.1);
+    box-shadow: 0 2px 8px rgb(15 23 42 / 0.06);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .glass-surface-muted {
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.28), rgb(226 232 240 / 0.18));
+    border-color: rgb(15 23 42 / 0.18);
+    box-shadow: 0 12px 32px rgb(15 23 42 / 0.1);
+  }
+
+  .glass-surface-muted:hover {
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.34), rgb(226 232 240 / 0.24));
+    box-shadow: 0 20px 40px rgb(15 23 42 / 0.14);
+  }
+
+  .glass-chip-muted {
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.32), rgb(226 232 240 / 0.2));
+    border-color: rgb(15 23 42 / 0.16);
+  }
+}
+
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-20px); }
