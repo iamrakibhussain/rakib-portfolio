@@ -30,18 +30,18 @@ function TiltBox({ children, className }: { children: React.ReactNode; className
 
     const div = divRef.current;
     const rect = div.getBoundingClientRect();
-    
+
     // Spotlight position
     setPosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-    
+
     // Tilt calculation
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    
+
     const multiplier = 6; // Subtle tilt
     const xPct = (x / rect.width - 0.5) * 2;
     const yPct = (y / rect.height - 0.5) * 2;
-    
+
     setTilt({
       x: -yPct * multiplier,
       y: xPct * multiplier,
@@ -76,7 +76,7 @@ function TiltBox({ children, className }: { children: React.ReactNode; className
           background: `radial-gradient(400px circle at ${position.x}px ${position.y}px, rgba(255,255,255,0.7), transparent 40%)`,
         }}
       />
-      
+
       {/* Content Container */}
       <div className="relative z-10 h-full w-full">
         {children}
@@ -89,7 +89,7 @@ function TiltBox({ children, className }: { children: React.ReactNode; className
 function ParallaxImage({ children }: { children: React.ReactNode }) {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-  
+
   const springConfig = { damping: 25, stiffness: 150, mass: 0.5 };
   const x = useSpring(mouseX, springConfig);
   const y = useSpring(mouseY, springConfig);
@@ -99,7 +99,7 @@ function ParallaxImage({ children }: { children: React.ReactNode }) {
     const handleMouseMove = (e: MouseEvent) => {
       const xPct = (e.clientX / window.innerWidth - 0.5) * 2; // -1 to 1
       const yPct = (e.clientY / window.innerHeight - 0.5) * 2; // -1 to 1
-      
+
       // Move slightly opposite to the mouse
       mouseX.set(xPct * -20);
       mouseY.set(yPct * -20);
@@ -115,7 +115,7 @@ function ParallaxImage({ children }: { children: React.ReactNode }) {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] h-[70%] bg-white/40 rounded-full blur-[60px] pointer-events-none z-0 animate-pulse" style={{ animationDuration: '4s' }}></div>
 
       {/* The image container that shifts based on mouse position */}
-      <motion.div 
+      <motion.div
         className="w-full h-full flex justify-center items-end z-10"
         style={{ x, y }}
       >
@@ -133,8 +133,7 @@ export function Hero() {
         <div className="flex flex-col justify-center space-y-8 text-left order-2 lg:order-1 pt-8 pb-16 lg:py-24">
           <div className="space-y-4">
             <FadeIn>
-              <TiltBox className="inline-flex items-center rounded-full border border-white/60 bg-white/40 backdrop-blur-xl px-5 py-2 text-sm font-bold text-black mb-2 shadow-xl hover:bg-white/50">
-                <span className="flex h-2 w-2 rounded-full bg-green-600 mr-2.5 animate-pulse shadow-[0_0_8px_rgba(22,163,74,0.8)]"></span>
+              <TiltBox className="glass-chip inline-flex items-center rounded-full px-5 py-2 text-sm font-bold text-black mb-2">
                 Available for new opportunities
               </TiltBox>
             </FadeIn>
@@ -148,7 +147,7 @@ export function Hero() {
           </div>
 
           <FadeIn delay={0.2}>
-            <TiltBox className="bg-white/40 backdrop-blur-2xl border border-white/60 rounded-2xl p-6 shadow-2xl hover:bg-white/50">
+            <TiltBox className="glass-surface rounded-2xl p-6">
               <p className="text-black/90 md:text-lg lg:text-xl leading-relaxed relative z-10 font-bold drop-shadow-sm">
                 Full-Stack Developer specializing in JavaScript, TypeScript, and
                 modern web architectures. Building scalable, production-ready
@@ -174,7 +173,7 @@ export function Hero() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="group gap-2 w-full bg-white/40 text-black backdrop-blur-xl border-white/60 hover:bg-white/60 hover:text-black h-12 px-8 text-base font-bold shadow-xl transition-all duration-300 hover:scale-105"
+                  className="group gap-2 w-full glass-surface-soft text-black hover:text-black h-12 px-8 text-base font-bold transition-all duration-300 hover:scale-105"
                 >
                   <Terminal className="h-4 w-4" />
                   Contact Me

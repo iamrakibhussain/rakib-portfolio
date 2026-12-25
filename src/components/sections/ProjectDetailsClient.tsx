@@ -116,7 +116,7 @@ export function ProjectDetailsClient({
       </div>
 
       {/* 2. MAIN CONTENT AREA */}
-      <div className="relative z-20 bg-white dark:bg-black rounded-t-[3rem] -mt-12 overflow-hidden px-4 py-16 md:py-24">
+      <div className="relative z-20 bg-transparent rounded-t-[3rem] -mt-12 overflow-hidden px-4 py-16 md:py-24">
         <DotPattern />
         
         <div className="max-w-7xl mx-auto relative z-10">
@@ -125,7 +125,7 @@ export function ProjectDetailsClient({
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-20">
             {/* Overview Box */}
             <FadeIn className="lg:col-span-2">
-              <div className="bg-white/40 backdrop-blur-xl border border-black/10 rounded-3xl p-8 h-full shadow-lg">
+              <div className="glass-surface-muted glass-surface rounded-3xl p-8 h-full">
                 <h2 className="text-2xl font-black mb-4">Project Overview</h2>
                 <p className="text-lg text-black/70 leading-relaxed font-medium">
                   {project.content || project.summary}
@@ -212,7 +212,7 @@ export function ProjectDetailsClient({
             
             {project.architecture && (
               <FadeIn delay={0.3} className="md:col-span-2 mt-8">
-                <div className="space-y-4 bg-white/40 backdrop-blur-lg border border-black/10 p-8 rounded-3xl shadow-sm">
+                <div className="glass-surface-muted glass-surface space-y-4 p-8 rounded-3xl">
                   <div className="flex items-center gap-4 mb-4">
                     <div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center">
                       <LayoutTemplate className="w-6 h-6" />

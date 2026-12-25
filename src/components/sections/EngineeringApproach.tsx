@@ -130,7 +130,7 @@ export function EngineeringApproach() {
                     "w-full text-left p-4 md:p-6 rounded-2xl md:rounded-3xl transition-all duration-300 flex items-center gap-4 md:gap-6 group relative overflow-hidden",
                     isActive 
                       ? "bg-black text-white shadow-xl scale-100 lg:scale-[1.02]" 
-                      : "bg-white/40 backdrop-blur-md border border-white/60 text-black hover:bg-white/60 hover:shadow-lg"
+                      : "glass-surface-soft text-black"
                   )}
                 >
                   {/* Progress Bar Background */}
@@ -184,7 +184,7 @@ export function EngineeringApproach() {
                 transformStyle: "preserve-3d",
                 transition: tilt.x === 0 && tilt.y === 0 ? 'transform 0.5s ease-out' : 'none',
               }}
-              className="bg-white/40 backdrop-blur-xl border border-white/60 rounded-3xl p-6 md:p-10 lg:p-12 min-h-[400px] shadow-[0_8px_30px_rgba(0,0,0,0.04)] relative flex flex-col justify-center will-change-transform"
+              className="glass-surface rounded-3xl p-6 md:p-10 lg:p-12 min-h-[400px] relative flex flex-col justify-center will-change-transform"
             >
               <AnimatePresence mode="wait">
                 <motion.div
@@ -238,7 +238,7 @@ export function EngineeringApproach() {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.4, delay: 0.4 + (idx * 0.1) }}
                         key={idx} 
-                        className="flex items-center gap-3 md:gap-4 bg-white/50 border border-white/60 p-3 md:p-4 rounded-xl shadow-sm hover:scale-[1.02] transition-transform cursor-default"
+                        className="glass-chip flex items-center gap-3 md:gap-4 p-3 md:p-4 rounded-xl hover:scale-[1.02] transition-transform cursor-default"
                       >
                         <CheckCircle2 className="w-5 h-5 text-black shrink-0" />
                         <span className="font-bold text-black text-sm md:text-base">{check}</span>

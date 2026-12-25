@@ -70,7 +70,7 @@ function BentoCard({ skill, index }: { skill: Skill; index: number }) {
           transformStyle: "preserve-3d",
           transition: tilt.x === 0 && tilt.y === 0 ? 'transform 0.5s ease-out' : 'none',
         }}
-        className="relative flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-white/40 backdrop-blur-xl border border-white/60 p-6 md:p-8 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] will-change-transform"
+        className="glass-surface relative flex h-full flex-col justify-between overflow-hidden rounded-3xl p-6 md:p-8 will-change-transform"
       >
         {/* Spotlight Effect */}
         <div
@@ -82,7 +82,7 @@ function BentoCard({ skill, index }: { skill: Skill; index: number }) {
         />
       
       <div className="relative z-20">
-        <div className="w-14 h-14 rounded-2xl bg-white/60 flex items-center justify-center text-black border border-white/80 shadow-sm mb-6 group-hover:scale-110 group-hover:bg-white/80 transition-all duration-500">
+        <div className="glass-chip w-14 h-14 rounded-2xl flex items-center justify-center text-black mb-6 group-hover:scale-110 transition-all duration-500">
           {skill.icon}
         </div>
         <h3 className="text-2xl font-black text-black leading-tight drop-shadow-sm mb-3">
@@ -97,7 +97,7 @@ function BentoCard({ skill, index }: { skill: Skill; index: number }) {
         {skill.tags.map((tag: string) => (
           <span
             key={tag}
-            className="px-3 py-1 bg-white/50 border border-white/60 rounded-full text-xs font-bold text-black shadow-sm group-hover:bg-white/70 transition-colors"
+            className="glass-chip px-3 py-1 rounded-full text-xs font-bold text-black transition-colors"
           >
             {tag}
           </span>

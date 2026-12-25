@@ -42,15 +42,17 @@ export function ContactForm() {
   const [serverError, setServerError] = useState<string | null>(null);
   const [securityToken, setSecurityToken] = useState<string>("");
 
-  const fetchToken = async () => {
+  const fetchToken = async (): Promise<string> => {
     try {
       const res = await getSecuritySessionToken();
       if (res?.token) {
         setSecurityToken(res.token);
+        return res.token;
       }
     } catch {
-      // Fallback silently
+      // The submit handler reports the failure if a token cannot be fetched.
     }
+    return "";
   };
 
   useEffect(() => {
@@ -87,9 +89,16 @@ export function ContactForm() {
     setIsSubmitting(true);
     setServerError(null);
 
+    const token = securityToken || (await fetchToken());
+    if (!token) {
+      setServerError("Security session unavailable. Please try again.");
+      setIsSubmitting(false);
+      return;
+    }
+
     const payload: ContactFormValues = {
       ...data,
-      securityToken,
+      securityToken: token,
     };
 
     try {
@@ -131,7 +140,7 @@ export function ContactForm() {
           variant="outline"
           onClick={() => {
             setIsSuccess(false);
-            fetchToken();
+            void fetchToken();
           }}
           className="mt-4 rounded-full border-black/20 bg-white hover:bg-black hover:text-white font-bold text-black transition-all cursor-pointer px-6 py-2.5"
         >
@@ -184,7 +193,7 @@ export function ContactForm() {
                 className={`relative p-3.5 rounded-2xl text-left flex items-center gap-3 transition-all duration-200 cursor-pointer ${
                   isSelected
                     ? "bg-black text-white shadow-lg shadow-black/15 scale-[1.01]"
-                    : "bg-white/70 hover:bg-white text-black/80 border border-black/10 hover:border-black/25"
+                    : "glass-chip-muted glass-chip hover:bg-white/65 text-black/80"
                 }`}
               >
                 <div
@@ -232,7 +241,7 @@ export function ContactForm() {
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
                   isSelected
                     ? "bg-black text-white shadow-md shadow-black/15 scale-[1.03]"
-                    : "bg-white/70 hover:bg-white text-black/70 border border-black/10 hover:border-black/25"
+                    : "glass-chip-muted glass-chip hover:bg-white/65 text-black/70"
                 }`}
               >
                 {b.label}
@@ -258,10 +267,11 @@ export function ContactForm() {
             maxLength={80}
             {...register("name")}
             aria-invalid={!!errors.name}
-            className="h-11 rounded-2xl bg-white/80 hover:bg-white focus:bg-white border-black/15 focus:border-black focus:ring-4 focus:ring-black/5 text-sm font-medium text-black placeholder:text-zinc-400 shadow-xs transition-all"
+            aria-describedby={errors.name ? "name-error" : undefined}
+            className="h-11 rounded-2xl bg-white/45 hover:bg-white/65 focus:bg-white/65 border-black/15 focus:border-black focus:ring-4 focus:ring-black/5 text-sm font-medium text-black placeholder:text-zinc-400 shadow-xs transition-all"
           />
           {errors.name && (
-            <p className="text-xs font-semibold text-rose-600">{errors.name.message}</p>
+            <p id="name-error" className="text-xs font-semibold text-rose-600">{errors.name.message}</p>
           )}
         </div>
 
@@ -277,10 +287,11 @@ export function ContactForm() {
             maxLength={120}
             {...register("email")}
             aria-invalid={!!errors.email}
-            className="h-11 rounded-2xl bg-white/80 hover:bg-white focus:bg-white border-black/15 focus:border-black focus:ring-4 focus:ring-black/5 text-sm font-medium text-black placeholder:text-zinc-400 shadow-xs transition-all"
+            aria-describedby={errors.email ? "email-error" : undefined}
+            className="h-11 rounded-2xl bg-white/45 hover:bg-white/65 focus:bg-white/65 border-black/15 focus:border-black focus:ring-4 focus:ring-black/5 text-sm font-medium text-black placeholder:text-zinc-400 shadow-xs transition-all"
           />
           {errors.email && (
-            <p className="text-xs font-semibold text-rose-600">{errors.email.message}</p>
+            <p id="email-error" className="text-xs font-semibold text-rose-600">{errors.email.message}</p>
           )}
         </div>
       </div>
@@ -296,10 +307,11 @@ export function ContactForm() {
           maxLength={120}
           {...register("subject")}
           aria-invalid={!!errors.subject}
-          className="h-11 rounded-2xl bg-white/80 hover:bg-white focus:bg-white border-black/15 focus:border-black focus:ring-4 focus:ring-black/5 text-sm font-medium text-black placeholder:text-zinc-400 shadow-xs transition-all"
+          aria-describedby={errors.subject ? "subject-error" : undefined}
+          className="h-11 rounded-2xl bg-white/45 hover:bg-white/65 focus:bg-white/65 border-black/15 focus:border-black focus:ring-4 focus:ring-black/5 text-sm font-medium text-black placeholder:text-zinc-400 shadow-xs transition-all"
         />
         {errors.subject && (
-          <p className="text-xs font-semibold text-rose-600">{errors.subject.message}</p>
+          <p id="subject-error" className="text-xs font-semibold text-rose-600">{errors.subject.message}</p>
         )}
       </div>
 
@@ -316,13 +328,14 @@ export function ContactForm() {
         <Textarea
           id="message"
           placeholder="Describe your project goals, deliverables, timeline, or engineering challenge in detail..."
-          className="min-h-[140px] rounded-2xl bg-white/80 hover:bg-white focus:bg-white border-black/15 focus:border-black focus:ring-4 focus:ring-black/5 text-sm font-medium text-black placeholder:text-zinc-400 shadow-xs transition-all resize-y leading-relaxed"
+          className="min-h-[140px] rounded-2xl bg-white/45 hover:bg-white/65 focus:bg-white/65 border-black/15 focus:border-black focus:ring-4 focus:ring-black/5 text-sm font-medium text-black placeholder:text-zinc-400 shadow-xs transition-all resize-y leading-relaxed"
           maxLength={2500}
           {...register("message")}
           aria-invalid={!!errors.message}
+          aria-describedby={errors.message ? "message-error" : undefined}
         />
         {errors.message && (
-          <p className="text-xs font-semibold text-rose-600">{errors.message.message}</p>
+          <p id="message-error" className="text-xs font-semibold text-rose-600">{errors.message.message}</p>
         )}
       </div>
 

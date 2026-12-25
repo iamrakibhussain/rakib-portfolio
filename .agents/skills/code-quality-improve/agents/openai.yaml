@@ -1,0 +1,8 @@
+interface:
+  display_name: "Code Quality Improve"
+  short_description: "Safely improve code quality and maintainability"
+  brand_color: "#2563EB"
+  default_prompt: "Use $code-quality-improve to inspect this code and make only safe, maintainable quality improvements."
+
+policy:
+  allow_implicit_invocation: true

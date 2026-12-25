@@ -52,7 +52,7 @@ function ProjectCard({ project, isHero = false }: { project: typeof projects[0];
         transition: isFocused ? 'none' : 'transform 0.5s ease',
       }}
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-3xl bg-white/40 backdrop-blur-xl border border-white/60 shadow-2xl hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] transition-all duration-300",
+        "glass-surface group relative flex flex-col overflow-hidden rounded-3xl transition-all duration-300",
         isHero ? "md:col-span-2 md:flex-row" : "col-span-1"
       )}
     >
@@ -79,7 +79,7 @@ function ProjectCard({ project, isHero = false }: { project: typeof projects[0];
         />
         {/* Metric Badge */}
         {project.results && (
-          <div className="absolute top-4 right-4 z-20 bg-white/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/60 shadow-lg flex items-center">
+          <div className="glass-chip absolute top-4 right-4 z-20 px-3 py-1.5 rounded-full flex items-center">
             <span className="text-xs font-bold text-black drop-shadow-sm">{project.results}</span>
           </div>
         )}
@@ -107,12 +107,12 @@ function ProjectCard({ project, isHero = false }: { project: typeof projects[0];
         {/* Tech Stack Pills */}
         <div className="flex flex-wrap gap-2 mb-8">
           {project.technologies.slice(0, isHero ? 8 : 6).map((tag, idx) => (
-            <span key={idx} className="px-3 py-1 bg-white/50 border border-white/60 rounded-full text-xs font-bold text-black shadow-sm">
+            <span key={idx} className="glass-chip px-3 py-1 rounded-full text-xs font-bold text-black">
               {tag}
             </span>
           ))}
           {project.technologies.length > (isHero ? 8 : 6) && (
-            <span className="px-2.5 py-1 text-xs font-bold bg-white/30 border border-white/60 rounded-full text-black/60 shadow-sm">
+            <span className="glass-chip px-2.5 py-1 text-xs font-bold rounded-full text-black/60">
               +{project.technologies.length - (isHero ? 8 : 6)}
             </span>
           )}
@@ -146,7 +146,7 @@ function ProjectCard({ project, isHero = false }: { project: typeof projects[0];
               target="_blank" 
               rel="noopener noreferrer" 
               aria-label={`View ${project.title} on GitHub`}
-              className="flex items-center justify-center w-12 h-12 rounded-xl bg-white/50 border border-white/60 text-black shadow-lg hover:scale-105 hover:bg-white/70 transition-all duration-300"
+              className="glass-chip flex items-center justify-center w-12 h-12 rounded-xl text-black hover:scale-105 transition-all duration-300"
             >
               <GithubIcon className="w-5 h-5" />
             </a>
@@ -154,7 +154,7 @@ function ProjectCard({ project, isHero = false }: { project: typeof projects[0];
             <Link 
               href={`/projects/${project.slug}`}
               aria-label={`View ${project.title} case study`}
-              className="flex items-center justify-center w-12 h-12 rounded-xl bg-white/50 border border-white/60 text-black shadow-lg hover:scale-105 hover:bg-white/70 transition-all duration-300"
+              className="glass-chip flex items-center justify-center w-12 h-12 rounded-xl text-black hover:scale-105 transition-all duration-300"
             >
               <GithubIcon className="w-5 h-5" />
             </Link>

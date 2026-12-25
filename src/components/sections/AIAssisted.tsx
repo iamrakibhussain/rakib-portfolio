@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
-import { Zap, GitPullRequest, Sparkles, Code2, Terminal, MousePointer2 } from "lucide-react";
+import { Zap, GitPullRequest, Sparkles, Code2, Terminal, MousePointer2, Copy, Check } from "lucide-react";
 
 const aiTools = ["Gemini Pro Agent", "Antigravity", "Cursor AI", "GitHub Copilot", "ChatGPT-4", "Claude 3.5", "Gemini Pro Agent", "Antigravity", "Cursor AI", "GitHub Copilot", "ChatGPT-4", "Claude 3.5"];
 
@@ -23,28 +23,76 @@ function getData(cb) {
 }`;
 
 const goodCode = `// optimized_fetch.ts
+type User = { id: string; name: string };
+
 export const fetchUsers = async (): Promise<User[]> => {
   try {
     const res = await fetch("/api/v1/users", {
       next: { revalidate: 3600 }
     });
     if (!res.ok) throw new Error("Fetch failed");
-    return await res.json();
+    return (await res.json()) as User[];
   } catch (error) {
     console.error("API Error:", error);
     throw error;
   }
 };`;
 
+function CodeBlock({ code, className = "" }: { code: string; className?: string }) {
+  return (
+    <pre className={`m-0 whitespace-pre ${className}`}>
+      <code>{code}</code>
+    </pre>
+  );
+}
+
+function CodeCopyButton({ code }: { code: string }) {
+  const [copied, setCopied] = useState(false);
+  const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
+    };
+  }, []);
+
+  const handleCopy = async () => {
+    if (!navigator.clipboard) return;
+
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
+      copyTimeoutRef.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleCopy}
+      title="Copy optimized code"
+      aria-label="Copy optimized code"
+      aria-live="polite"
+      className="glass-chip inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold text-black transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30"
+    >
+      {copied ? <Check className="h-3.5 w-3.5 text-green-600" /> : <Copy className="h-3.5 w-3.5" />}
+      <span className="hidden sm:inline">{copied ? "Copied" : "Copy code"}</span>
+    </button>
+  );
+}
+
 export function AIAssisted() {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
-  
+
   // 3D Tilt for Terminal
   const divRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
-    const [isTouch, setIsTouch] = useState(true);
+  const [isTouch, setIsTouch] = useState(true);
   useEffect(() => {
     const check = () => setIsTouch(window.matchMedia("(hover: none)").matches || window.innerWidth < 768);
     check(); window.addEventListener('resize', check); return () => window.removeEventListener('resize', check);
@@ -62,15 +110,15 @@ export function AIAssisted() {
 
   return (
     <section className="w-full py-24 md:py-32 relative z-10 overflow-hidden" ref={containerRef}>
-      
+
       {/* Background Orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div 
+        <motion.div
           animate={{ x: [-30, 30, -30], y: [-30, 30, -30] }}
           transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
           className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-white/30 rounded-full blur-[120px]"
         />
-        <motion.div 
+        <motion.div
           animate={{ x: [30, -30, 30], y: [30, -30, 30] }}
           transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
           className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-white/20 rounded-full blur-[100px]"
@@ -78,9 +126,9 @@ export function AIAssisted() {
       </div>
 
       <div className="container px-4 md:px-6 max-w-7xl mx-auto relative z-10">
-        
+
         {/* Header */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -91,8 +139,8 @@ export function AIAssisted() {
           {isInView && (
             <motion.div
               initial={{ x: 0, y: 100, opacity: 0 }}
-              animate={{ 
-                x: [0, 150, -100, 50, 0], 
+              animate={{
+                x: [0, 150, -100, 50, 0],
                 y: [100, -50, 20, 80, 100],
                 opacity: [0, 1, 1, 1, 0]
               }}
@@ -106,7 +154,7 @@ export function AIAssisted() {
             </motion.div>
           )}
 
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/50 border border-white/60 shadow-sm backdrop-blur-md">
+          <div className="glass-chip inline-flex items-center gap-2 px-4 py-2 rounded-full">
             <Sparkles className="w-4 h-4 text-black" />
             <span className="text-sm font-black text-black uppercase tracking-wider">AI-Augmented Engineering</span>
           </div>
@@ -135,10 +183,10 @@ export function AIAssisted() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          
+
           {/* Left: Code Morphing Terminal */}
           <div className="lg:col-span-7 relative" style={{ perspective: 1000 }}>
-            <div 
+            <div
               ref={divRef}
               onMouseMove={handleMouseMove}
               onMouseLeave={() => setTilt({ x: 0, y: 0 })}
@@ -147,35 +195,39 @@ export function AIAssisted() {
                 transformStyle: "preserve-3d",
                 transition: tilt.x === 0 && tilt.y === 0 ? 'transform 0.5s ease-out' : 'none',
               }}
-              className="bg-black/5 backdrop-blur-2xl border border-white/60 rounded-3xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.08)] relative will-change-transform"
+              className="glass-surface rounded-3xl overflow-hidden relative will-change-transform"
             >
               {/* Terminal Header */}
-              <div className="bg-white/40 border-b border-white/40 p-4 flex items-center gap-2 relative z-20">
-                <div className="w-3 h-3 rounded-full bg-black/20" />
-                <div className="w-3 h-3 rounded-full bg-black/20" />
-                <div className="w-3 h-3 rounded-full bg-black/20" />
-                <div className="ml-4 flex items-center gap-2 text-black/60 text-xs font-bold font-mono tracking-wider">
-                  <Terminal className="w-3 h-3" /> refactor_agent.ts
+              <div className="glass-surface-soft border-x-0 border-t-0 p-4 flex items-center justify-between gap-4 relative z-20">
+                <div className="flex min-w-0 items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-black/20" />
+                  <div className="w-3 h-3 rounded-full bg-black/20" />
+                  <div className="w-3 h-3 rounded-full bg-black/20" />
+                  <div className="ml-2 sm:ml-4 flex min-w-0 items-center gap-2 text-black/60 text-xs font-bold font-mono tracking-wider">
+                    <Terminal className="w-3 h-3 shrink-0" />
+                    <span className="truncate">refactor_agent.ts</span>
+                  </div>
                 </div>
+                <CodeCopyButton code={goodCode} />
               </div>
 
               {/* Terminal Body: Code Morphing */}
               <div className="relative h-[350px] p-6 text-sm font-mono leading-relaxed overflow-hidden">
-                
+
                 {/* Bad Code (Bottom Layer) */}
-                <div className="absolute inset-0 p-6 text-black/40 whitespace-pre">
-                  {badCode}
+                <div className="absolute inset-0 p-6 text-black/40">
+                  <CodeBlock code={badCode} />
                 </div>
 
                 {/* Good Code (Top Layer, Clipped by Laser) */}
                 {isInView && (
-                  <motion.div 
+                  <motion.div
                     initial={{ clipPath: "inset(0 0 100% 0)" }}
                     animate={{ clipPath: ["inset(0 0 100% 0)", "inset(0 0 0% 0)", "inset(0 0 0% 0)"] }}
                     transition={{ duration: 4, repeat: Infinity, repeatDelay: 1, ease: "easeInOut" }}
-                    className="absolute inset-0 p-6 text-black font-bold whitespace-pre bg-white/20 backdrop-blur-sm"
+                    className="absolute inset-0 p-6 text-black font-bold bg-white/20 backdrop-blur-sm"
                   >
-                    {goodCode}
+                    <CodeBlock code={goodCode} />
                   </motion.div>
                 )}
 
@@ -197,25 +249,25 @@ export function AIAssisted() {
 
           {/* Right: Badges with Holographic Hover */}
           <div className="lg:col-span-5 grid gap-4">
-            
+
             {[
               { icon: Zap, title: "10x Development Speed", desc: "Generating boilerplate, writing tests, and scaffolding architectures in seconds rather than hours." },
               { icon: GitPullRequest, title: "Automated Refactoring", desc: "Upgrading codebases, improving maintainability, and implementing multi-file features efficiently." },
               { icon: Code2, title: "Code Review & Debugging", desc: "Intelligent code reviews catch edge-cases, resolve complex bugs, and fix performance bottlenecks." }
             ].map((feature, idx) => (
-              <motion.div 
+              <motion.div
                 key={idx}
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.15 }}
-                className="group relative bg-white/40 backdrop-blur-xl border border-white/60 p-6 rounded-3xl shadow-sm hover:shadow-lg transition-all overflow-hidden cursor-default"
+                className="glass-surface group relative p-6 rounded-3xl transition-all overflow-hidden cursor-default"
               >
                 {/* Holographic Hover effect */}
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-1000 ease-in-out pointer-events-none" />
-                
+
                 <div className="relative z-10 flex items-start gap-4">
-                  <div className="p-3 bg-white/60 rounded-xl text-black border border-white/80 group-hover:scale-110 transition-transform">
+                  <div className="glass-chip p-3 rounded-xl text-black group-hover:scale-110 transition-transform">
                     <feature.icon className="w-6 h-6" />
                   </div>
                   <div>

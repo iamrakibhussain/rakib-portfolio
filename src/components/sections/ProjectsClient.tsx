@@ -63,7 +63,7 @@ export function ProjectsClient({ projects }: { projects: Project[] }) {
         <motion.div
           animate={{ y: [-10, 10, -10], rotate: [0, 5, -5, 0] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          className="mb-8 p-4 bg-white/30 backdrop-blur-md rounded-3xl border border-white/50 shadow-xl"
+          className="glass-surface-muted glass-surface mb-8 p-4 rounded-3xl"
         >
           <FolderGit2 className="w-12 h-12 text-black/80" />
         </motion.div>
@@ -109,7 +109,7 @@ export function ProjectsClient({ projects }: { projects: Project[] }) {
                 onMouseLeave={() => setHoveredProject(null)}
                 onMouseMove={handleMouseMove}
                 className={cn(
-                  "group relative rounded-3xl overflow-hidden bg-white/40 backdrop-blur-xl border border-white/60 shadow-xl transition-all duration-500 hover:shadow-2xl flex flex-col",
+                  "glass-surface-muted glass-surface group relative rounded-3xl overflow-hidden transition-all duration-500 hover:shadow-2xl flex flex-col",
                   isFeatured ? "md:col-span-2 md:flex-row" : "col-span-1"
                 )}
               >
@@ -117,7 +117,7 @@ export function ProjectsClient({ projects }: { projects: Project[] }) {
                 <div 
                   className="pointer-events-none absolute -inset-px z-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                   style={{
-                    background: "radial-gradient(600px circle at var(--x, 0px) var(--y, 0px), rgba(255,255,255,0.8), transparent 40%)",
+                    background: "radial-gradient(600px circle at var(--x, 0px) var(--y, 0px), rgba(15,23,42,0.08), transparent 40%)",
                   }}
                 />
 
@@ -130,9 +130,9 @@ export function ProjectsClient({ projects }: { projects: Project[] }) {
                   isFeatured ? "md:w-1/2 min-h-[300px] md:min-h-[400px]" : "w-full aspect-[16/9]"
                 )}>
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-                    <Sparkles className="w-12 h-12 text-black/10" />
+                    <Sparkles className="w-12 h-12 text-black/20" />
                   </div>
-                  <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-lg border border-white/20">
+                  <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-lg border border-black/10">
                     {project.coverImage ? (
                       <Image 
                         src={project.coverImage} 
@@ -191,12 +191,12 @@ export function ProjectsClient({ projects }: { projects: Project[] }) {
 
                   <div className="flex flex-wrap gap-2 mb-8 mt-auto">
                     {project.technologies.slice(0, 5).map(tech => (
-                      <span key={tech} className="px-2.5 py-1 text-xs font-bold bg-white/50 border border-white/60 rounded-md text-black/80 shadow-sm">
+                      <span key={tech} className="glass-chip-muted glass-chip px-2.5 py-1 rounded-md text-xs font-bold text-black/80">
                         {tech}
                       </span>
                     ))}
                     {project.technologies.length > 5 && (
-                      <span className="px-2.5 py-1 text-xs font-bold bg-white/30 border border-white/60 rounded-md text-black/60 shadow-sm">
+                      <span className="glass-chip-muted glass-chip px-2.5 py-1 rounded-md text-xs font-bold text-black/60">
                         +{project.technologies.length - 5}
                       </span>
                     )}

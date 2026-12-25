@@ -10,7 +10,7 @@ export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/60 bg-white/30 backdrop-blur-xl shadow-sm">
+    <header className="glass-surface-soft sticky top-0 z-50 w-full border-x-0 border-t-0">
       <div className="w-full max-w-7xl mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center space-x-2">
           <span className="font-black text-xl tracking-tight text-black drop-shadow-sm">
@@ -55,7 +55,7 @@ export function Header() {
           </div>
           
           <button 
-            className="md:hidden flex items-center justify-center p-2 rounded-lg bg-white/40 border border-white/60 text-black hover:bg-white/60 transition-colors shadow-sm"
+            className="glass-chip md:hidden flex items-center justify-center p-2 rounded-lg text-black transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle mobile menu"
           >
