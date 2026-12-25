@@ -39,8 +39,8 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col relative overflow-x-hidden">
         <Aurora
           colorStops={["#7cff67", "#B497CF", "#5227FF"]}
-          blend={0.5}
-          amplitude={1.0}
+          blend={0.42}
+          amplitude={0.85}
           speed={0.5}
         />
         <Header />

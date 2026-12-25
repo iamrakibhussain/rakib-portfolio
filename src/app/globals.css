@@ -100,7 +100,7 @@
 
 @layer components {
   .glass-surface {
-    background-color: rgb(255 255 255 / 0.58);
+    background-color: rgb(255 255 255 / 0.52);
     border: 1px solid rgb(15 23 42 / 0.12);
     box-shadow: 0 12px 32px rgb(15 23 42 / 0.08);
     -webkit-backdrop-filter: blur(20px);
@@ -108,12 +108,12 @@
   }
 
   .glass-surface:hover {
-    background-color: rgb(255 255 255 / 0.68);
+    background-color: rgb(255 255 255 / 0.62);
     box-shadow: 0 20px 40px rgb(15 23 42 / 0.12);
   }
 
   .glass-surface-soft {
-    background-color: rgb(255 255 255 / 0.46);
+    background-color: rgb(255 255 255 / 0.42);
     border: 1px solid rgb(15 23 42 / 0.1);
     box-shadow: 0 8px 24px rgb(15 23 42 / 0.06);
     -webkit-backdrop-filter: blur(16px);
@@ -121,7 +121,7 @@
   }
 
   .glass-chip {
-    background-color: rgb(255 255 255 / 0.68);
+    background-color: rgb(255 255 255 / 0.6);
     border: 1px solid rgb(15 23 42 / 0.1);
     box-shadow: 0 2px 8px rgb(15 23 42 / 0.06);
     -webkit-backdrop-filter: blur(12px);
